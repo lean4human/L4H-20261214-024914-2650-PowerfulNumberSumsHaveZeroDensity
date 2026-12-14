@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2651cbc4aeeae80607f9323b3e1b8664ae933351cc5ba99da505ab74ade93e54",
-      "source": {
-        "revision": "8bd1d6557f9a2de7205e99baf2c159ff1a5f5cf1",
-        "path": "README.md",
-        "sha256": "86bf9bb68c27b0f007470a437e86c345c2984d6eb35e05f3519c8f00e46c5de1",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed pages 33–34, the paragraph beginning “Imitating Hardy and Littlewood” and the opening continuation on page 34",
-        "prior_credit": "Paul Erdős posed the density conjecture and singled out the two-summand case. The Formal Conjectures authors recorded the general case as a Lean target."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $r\\ge 3$, let $A_r$ be the set of positive integers that can be written as a sum of at most $r$ positive $r$-powerful numbers. Erdős conjectured that $A_r$ has natural density zero for every such $r$. In other words,\n$$\n\\lim_{N\\to\\infty}\\frac{\\#\\{n\\in A_r : 1\\le n<N\\}}{N}=0,\n$$\nwhere $N$ tends to infinity through the positive integers.",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 940 题中强幂数和的自然密度",
           "value": "形式化这一自然密度猜想，可以精确检验在每个适用的参数下，这类加法表示在正整数中出现的比例是否趋于零。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "r 等于 3 时适用。自然数零可由空多重集表示，零加数可全部删去。N 为零的一项只影响有限前缀。1 没有素因子，因而对每个 r 都是强幂数。",
+        "correspondence": {
+          "conclusion": "每个适用参数的可表示正整数集合，其自然密度存在且为零。在正整数内取补集，得到原文的密度为一。",
+          "correspondence": "任意正和的自然数多重集删去零项后仍给出正整数表示。Lean 集合因此只多了零，计数差为一，除以正截止点后趋零。定理采用可表示集合的正向零密度命题。",
+          "definitions": "正整数的每个素因子的指数至少为参数 r。对每个正整数分别以多重集见证表示，总项数至多 r，允许重复。密度按区间内不同的可表示整数计数。",
+          "hypotheses": "参数是任意固定的整数 r 且 r 至少为 3。没有互素、相异、恰好 r 项或参数随截止点变化的条件。",
+          "reviewer": "site-review-JkIoSuRbqGDGd9YKV4cTAHRqVMx9-cZt0-HyrMcYrOA",
+          "scope": "该题固定 E940 的一般零密度猜想。无穷多缺项、正立方和、平方强幂数的边界和计数问题各有自己的量词与结论。已定位的后续成果覆盖部分相关问题。",
+          "source_statement": "Paul Erdős 1976 年刊行的论文印本第 33 页末提出不可表示集合，跨到第 34 页首猜测该集合密度为 1。E940 索引把这个密度问题与无穷多不可表示整数的较弱问题并列。"
+        },
+        "dependencies": "目标只导入 Mathlib 并用其自然数素因子、多重集、集合基数、实数和滤子。固定 Formal Conjectures 中的 Full、partialDensity 与 HasDensity 构成源码对照依据，本站命题展开其内容。",
+        "domains": "r、被表示的数、加数、素因子和截止点在 Lean 中取自然数。对正截止点使用实数除法，且实数极限在零的邻域中判定。",
+        "evidence": {
+          "audit_sha256": "4a4dc09656f01647354e96070235e744eb801aa7479cf9fce50cae479d2a79cc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0f16228615aff9a1cc4bef37c4fbbb035d311cb035dbc6e078fbecc6f55cffc4"
+        },
+        "nonvacuity": "参数 r 等于 3 即满足假设。每个正整数的 r 次幂可用一个加数表示，因此可表示集合无穷。无穷可表示与零密度可以同时成立。",
+        "preparer": "site-publication-8bd1d6557f9a2de7205e99baf2c159ff1a5f5cf1",
+        "reviewer": "site-review-JkIoSuRbqGDGd9YKV4cTAHRqVMx9-cZt0-HyrMcYrOA",
+        "source_sha256": "86bf9bb68c27b0f007470a437e86c345c2984d6eb35e05f3519c8f00e46c5de1",
+        "target_digest": "2651cbc4aeeae80607f9323b3e1b8664ae933351cc5ba99da505ab74ade93e54"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed pages 33–34, the paragraph beginning “Imitating Hardy and Littlewood” and the opening continuation on page 34",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the density conjecture and singled out the two-summand case. The Formal Conjectures authors recorded the general case as a Lean target.",
+        "revision": "8bd1d6557f9a2de7205e99baf2c159ff1a5f5cf1",
+        "sha256": "86bf9bb68c27b0f007470a437e86c345c2984d6eb35e05f3519c8f00e46c5de1"
+      },
+      "state": "ready",
+      "target_digest": "2651cbc4aeeae80607f9323b3e1b8664ae933351cc5ba99da505ab74ade93e54"
     }
   }
 }
