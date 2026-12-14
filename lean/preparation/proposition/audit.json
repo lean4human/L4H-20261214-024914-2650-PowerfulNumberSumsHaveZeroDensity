@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "r 等于三是第一个受约束情形。r 等于二在原文中单独讨论，蕴含式在该参数处前件为假。",
+      "clause": "parameter",
+      "conclusion": "结论要求每个适用 r 的同一形式的比例趋零。阈值和收敛速度可以依赖具体的 r。",
+      "definitions": "满足下界的整数与满足下界的自然数一一对应，因此采用 ℕ 完整覆盖题面的整数参数。",
+      "dependencies": "Mathlib 自然数顺序给出三与 r 的比较，固定上游主声明同样使用全称参数及这一下界。",
+      "hypotheses": "蕴含式左侧明确给出含等号的下界三。这对应印本第 34 页的 r 大于二。",
+      "nonvacuity": "r 等于三满足前件，所以全称命题确实包含需验证的实例，且其后每个整数都在范围内。",
+      "quantifiers": "全称变量 r 位于最外层并固定在其分支内。每个 r 自己有一个集合、计数序列和收敛断言。",
+      "scope_and_credit": "这一参数范围来自 Erdős 在密度猜想之后划出的边界。后来的平方强幂数零密度成果落在 r 等于二。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空多重集见证零。正整数的见证至少有一个正加数，去零后仍留在原题所用的正整数域。",
+      "clause": "representability",
+      "conclusion": "对于正整数，删去见证中的所有零项会保留总和、强幂条件和项数上界，反向直接嵌入正项见证。",
+      "definitions": "多重集的基数给出加数数目，S.sum 给出总和，集合抽象收录恰有至少一个合格表示的整数值。",
+      "dependencies": "Mathlib 的 Multiset.card 与 Multiset.sum 分别实现逐项计数和自然数求和，随后由集合的成员关系去重。",
+      "hypotheses": "强幂数要求逐项成立，项数上限为 r。多重集按重数计项，原文也用 r 或更少的加数。",
+      "nonvacuity": "任取正整数 a，a 的 r 次幂是合格的单项见证。加数数目一对每个适用的 r 都在允许范围内。",
+      "quantifiers": "给定参数 r 及自然数 n，各自存在一个见证多重集。见证随 n 与 r 变化，每个候选 n 独立检验。",
+      "scope_and_credit": "题面采用论文中 r 或更少项的表示定义。恰好三项的平方强幂数问题及逐个整数的表示重数另有原文定位。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零与一的 primeFactors 为空。一在原题也合法，零仅作为 Lean 边界加数并可从正和的见证删除。",
+      "clause": "prime-divisibility",
+      "conclusion": "p 的 r 次幂整除正整数 s 等价于该素因子在 s 的分解中指数至少 r，与印本第 31 页相符。",
+      "definitions": "对于正整数 s，Nat.mem_primeFactors 把成员关系化为 p 是素数且整除 s，所要求的是 p 的 r 次幂整除 s。",
+      "dependencies": "固定上游 Nat.Full 第 31 行给出同一个全称整除式。固定 Mathlib 的 Nat.mem_primeFactors 给出正数对应关系。",
+      "hypotheses": "每个正加数都满足同一 r 的整除条件。定义没有要求不同加数具有不同素因子或两两互素。",
+      "nonvacuity": "对任意适用 r，2 的 r 次幂含素因子 2 并满足所需整除，素数 2 本身则不满足。",
+      "quantifiers": "对见证多重集的每个加数 s，再对有限素因子集中的每个 p 量化。p 的范围由当前 s 决定。",
+      "scope_and_credit": "定义归于原论文的 r-强幂数术语。正完全 r 次幂是该类数的子集，强幂数还允许更高的其他指数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 r 等于三时，三个相同的一给出一个恰好达到上限的合法见证，所得被表示整数是三。",
+      "clause": "multiplicity",
+      "conclusion": "因此表示允许同一正强幂数重复使用。后续计数的元素是被表示的整数值，每个值只计一次。",
+      "definitions": "Multiset 保存元素的重数并忽略顺序。同一整数多次出现时，基数和总和均按出现次数计算。",
+      "dependencies": "多重集的 card、sum 和成员关系提供对应语义。集合基数只用于最终比例的分子。",
+      "hypotheses": "重复的每一项继续服从相同的强幂条件，所有项的总数仍须小于或等于参数 r。",
+      "nonvacuity": "两个一与单项见证都被自然表达，前者已有真实重复项，显示多重性在表示层实际生效。",
+      "quantifiers": "存在量词选择一份含有限项的多重集，每次出现都计入同一个见证的项数，原文未加相异量词。",
+      "scope_and_credit": "原文的加法表示沿用和式的通常含义。论文印本第 34 页还另问表示方式的数量，范围不同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 等于零只给出一个有限前缀项。按小于 N 或小于等于 N 截断在同一 N 至多又差一个计数。",
+      "clause": "density-limit",
+      "conclusion": "当 N 大于零时两个分子恰差零这个单点。两比例相差 1/N，故同收敛至零，正整数补集的比例则趋一。",
+      "definitions": "Set.Iio N 是小于 N 的自然数集合，交集有限，ncard 给出其中不同表示值的个数，之后转为实数比例。",
+      "dependencies": "固定上游 Set.HasDensity 展开为 partialDensity 的实极限，univ 与自然数 Iio N 的交集基数为 N。",
+      "hypotheses": "题面要求正截止点并从正整数一开始计数。Lean 的自然数截段可含零，实极限对这一端点修正不敏感。",
+      "nonvacuity": "固定 r 时截段含恰好 N 个自然数，分子在零和 N 之间。自然数的 atTop 滤子给出真正的无界尾部。",
+      "quantifiers": "先固定每个适用 r，再令自然数截止点 N 沿 atTop 趋于无穷。极限中的计数只遍历当前截段。",
+      "scope_and_credit": "印本题意是自然密度，不可表示集合的补集关系直接确定极限值。仅证明某个下密度为正所需的估计更弱。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限个缺项、无穷多缺项及补集正下密度均与 P 相容。即使 r 等于二已有零密度证明，范围仍从三起。",
+      "clause": "conjecture-direction",
+      "conclusion": "证明提交需给出 P。否证提交需给出 ¬P，可用一个 r 和正的阈值，使任意大的截止点之后仍有比例达到该阈值的截止点。",
+      "definitions": "P 采用可表示集合的自然密度为零。对固定 r，等价地，正整数中未表示集合的自然密度为一。",
+      "dependencies": "固定 Erdos940.erdos_940 以 HasDensity 0 为结论并写有 sorry。本站目标是相应的闭合 Prop 定义。",
+      "hypotheses": "证明或否证均沿相同的强幂判据、项数上限与正和范围。否证见证必须发生在允许的 r 内。",
+      "nonvacuity": "证明覆盖无穷多个参数。由于比例非负，任何适用 r 的正上极限都足以构成全称猜想的反例。",
+      "quantifiers": "命题 P 要求每个 r 至少为三的序列趋零。否定 P 只需一个满足下界的 r 使相应序列不趋零。",
+      "scope_and_credit": "Erdős 的原版猜想支持 conjecture 和 open-question。后续三次强幂数结果覆盖 r 等于三的较弱无穷性问法。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0f16228615aff9a1cc4bef37c4fbbb035d311cb035dbc6e078fbecc6f55cffc4",
+  "repository": "lean4human/L4H-20261214-024914-2650-PowerfulNumberSumsHaveZeroDensity",
+  "reviewer_operation": "site-review-JkIoSuRbqGDGd9YKV4cTAHRqVMx9-cZt0-HyrMcYrOA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核对 Er76d 1976 年刊本的固定扫描 PDF。印本第 31 页给出强幂数的素因子指数定义，第 33 页末到第 34 页首的 this density 指至多 r 项表示不了的整数集合，紧接着写 Perhaps in fact this density is 1。对 N 大于零，正整数截段中可表示与不可表示的计数相加等于 N 减一，两项均除以 N，故不可表示密度一与可表示密度零互相推出。第 42 页更正撤回了对较弱无穷性命题的简单计数论证。两种语言的冻结题面包含完整的密度命题和相同的强幂数定义。固定上游主声明也是对所有 r 至少为三的零密度陈述，证明体为 sorry。已核读的后续成果分别涉及 r 等于二的边界或 r 等于三的不可表示集合正下密度。本站目标的准入与证明验收依据相应提交的正式服务端检查及产物。",
+  "source_digest": "86bf9bb68c27b0f007470a437e86c345c2984d6eb35e05f3519c8f00e46c5de1",
+  "target_id": "proposition"
+}
