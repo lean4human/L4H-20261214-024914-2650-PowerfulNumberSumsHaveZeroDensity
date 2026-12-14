@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-024914-2650-PowerfulNumberSumsHaveZeroDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2651cbc4aeeae80607f9323b3e1b8664ae933351cc5ba99da505ab74ade93e54",
+      "source": {
+        "revision": "65171843085a1d280752c4ab3a90a3e9cf42de44",
+        "path": "README.md",
+        "sha256": "e756134731add9134cef0e6a1be6d51b085bafda2a4c9a634e162b96a88dd637",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed pages 33–34, the paragraph beginning “Imitating Hardy and Littlewood” and the opening continuation on page 34",
+        "prior_credit": "Paul Erdős posed the density conjecture and singled out the two-summand case. The Formal Conjectures authors recorded the general case as a Lean target."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $r\\ge 3$, let $A_r$ be the set of positive integers that can be written as a sum of at most $r$ positive $r$-powerful numbers. Erdős conjectured that $A_r$ has natural density zero for every such $r$. In other words,\n$$\n\\lim_{N\\to\\infty}\\frac{\\#\\{n\\in A_r : 1\\le n<N\\}}{N}=0,\n$$\nwhere $N$ tends to infinity through the positive integers.",
+          "title": "Natural Density of Sums of Powerful Numbers in Erdős Problem 940",
+          "value": "Formalizing the natural density fixes the exact asymptotic claim about how often these additive representations occur, for every parameter in the general case."
+        },
+        "zh": {
+          "statement": "对每个整数 $r\\ge 3$，令 $A_r$ 为可以写成至多 $r$ 个正的 $r$-强幂数之和的正整数集合。Erdős 猜测，对每个这样的 $r$，集合 $A_r$ 的自然密度都为零，即\n$$\n\\lim_{N\\to\\infty}\\frac{\\#\\{n\\in A_r : 1\\le n<N\\}}{N}=0,\n$$\n其中 $N$ 取正整数并趋于无穷。",
+          "title": "Erdős 第 940 题中强幂数和的自然密度",
+          "value": "形式化这一自然密度猜想，可以精确检验在每个适用的参数下，这类加法表示在正整数中出现的比例是否趋于零。"
+        }
+      }
+    }
+  }
 }
